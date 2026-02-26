@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ProDental — Családi Fogászat · Odorheiu Secuiesc</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --ivory:      #FAF7F2;
+      --ivory2:     #EFE9DF;
+      --charcoal:   #1C1C1E;
+      --mid:        #6B6B6B;
+      --gold:       #C9A96E;
+      --gold-dk:    #A8854A;
+      --white:      #FFFFFF;
+      --dark-bg:    #111110;
+      --promo-height:   40px;
+      --promo-safe-top: env(safe-area-inset-top, 0px);
+      --promo-total:    calc(var(--promo-height) + var(--promo-safe-top));
+    }
+
+    html {
+      scroll-behavior: smooth;
+      /* Fix global overflow orizontal */
+      overflow-x: hidden;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--charcoal);
+      padding-top: var(--promo-total);
+      /* Fix global overflow orizontal */
+      overflow-x: hidden;
+      max-width: 100vw;
+    }
+
+    /* ─── PROMO BAR ──────────────────────────────────────── */
+    .promo-bar {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 9999;
+      background-color: #FDE047; color: #422006;
+      height: var(--promo-height);
+      padding-top: var(--promo-safe-top);
+      box-sizing: content-box;
+      font-size: 13px; font-weight: 500;
+    }
+    .promo-container {
+      height: 100%; max-width: 1240px; margin: 0 auto;
+      padding: 0 20px; display: flex; align-items: center;
+    }
+    .promo-desktop {
+      display: flex; width: 100%; align-items: center;
+      justify-content: space-between; gap: 15px;
+    }
+    .promo-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .promo-text a { color: #854d0e; font-weight: 600; text-decoration: none; transition: color 0.2s; }
+    .promo-text a:hover { color: #a16207; }
+    .promo-btn {
+      background-color: #ca8a04; color: white;
+      padding: 5px 14px; text-decoration: none;
+      border-radius: 20px; font-size: 12px; font-weight: 600;
+      transition: all 0.3s; white-space: nowrap; flex-shrink: 0;
+    }
+    .promo-btn:hover { background-color: #a16207; transform: scale(1.05); }
+    .promo-mobile {
+      display: none; width: 100%; align-items: center;
+      justify-content: space-between; gap: 10px; font-size: 12px;
+    }
+    .promo-mobile .truncate {
+      min-width: 0; white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis;
+    }
+    .promo-mobile .no-wrap { white-space: nowrap; flex-shrink: 0; }
+    .promo-mobile a { color: #854d0e; font-weight: 600; flex-shrink: 0; text-decoration: none; }
+
+    /* ─── HEADER ─────────────────────────────────────────── */
+    header {
+      position: fixed; top: var(--promo-total); left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 64px; height: 72px;
+      background: rgba(250,247,242,0.96);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(201,169,110,0.18);
+    }
+    .logo-text {
+      font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--charcoal); text-decoration: none;
+    }
+    .logo-text em {
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: 16px; font-weight: 700; color: var(--gold); letter-spacing: 1px;
+    }
+    nav { display: flex; align-items: center; gap: 28px; }
+    nav a {
+      font-size: 11px; font-weight: 500; letter-spacing: 1.8px;
+      text-transform: uppercase; color: var(--mid);
+      text-decoration: none; transition: color 0.2s;
+    }
+    nav a:hover { color: var(--gold); }
+    .btn-nav {
+      font-size: 11px; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--charcoal);
+      border: 1.5px solid var(--gold); padding: 10px 20px;
+      text-decoration: none; transition: all 0.25s;
+    }
+    .btn-nav:hover { background: var(--gold); color: var(--white); }
+
+    /* Lang toggle — vizibil DOAR pe desktop */
+    .lang-toggle {
+      display: flex; align-items: center;
+      background: var(--ivory2);
+      overflow: hidden; border: 1px solid rgba(201,169,110,0.3);
+      margin-left: 8px;
+    }
+    .lang-btn {
+      font-size: 10px; font-weight: 600; letter-spacing: 1.5px;
+      padding: 7px 12px; cursor: pointer; border: none;
+      background: transparent; color: var(--mid);
+      text-transform: uppercase; transition: all 0.2s;
+    }
+    .lang-btn.active { background: var(--gold); color: var(--white); }
+    .lang-btn:hover:not(.active) { color: var(--gold); }
+
+    /* ─── HAMBURGER ──────────────────────────────────────── */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--charcoal); transition: all 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-nav {
+      display: none; position: fixed;
+      top: calc(var(--promo-total) + 72px);
+      left: 0; right: 0;
+      background: var(--ivory); flex-direction: column;
+      padding: 20px 24px; gap: 0; z-index: 99;
+      border-top: 1px solid var(--ivory2);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.07);
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-size: 12px; font-weight: 500; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--charcoal);
+      text-decoration: none; padding: 14px 0;
+      border-bottom: 1px solid var(--ivory2);
+    }
+    .mob-cta {
+      margin-top: 14px; background: var(--gold);
+      color: var(--white) !important; text-align: center;
+      padding: 14px !important; border: none !important;
+    }
+    /* Lang în mobile nav */
+    .mob-lang { display: flex; gap: 0; margin-top: 14px; }
+    .mob-lang-btn {
+      flex: 1; text-align: center; padding: 11px;
+      font-size: 11px; font-weight: 600; letter-spacing: 1.5px;
+      text-transform: uppercase; cursor: pointer;
+      border: 1px solid rgba(201,169,110,0.3);
+      background: var(--ivory2); color: var(--mid); transition: all 0.2s;
+    }
+    .mob-lang-btn.active { background: var(--gold); color: var(--white); border-color: var(--gold); }
+
+    /* ─── HERO ───────────────────────────────────────────── */
+    .hero {
+      position: relative; height: 100vh; min-height: 640px;
+      margin-top: 72px;
+      display: flex; align-items: center;
+      padding: 0 64px; overflow: hidden;
+      /* previne overflow lateral din hero */
+      width: 100%;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1606265752439-1f18756aa5fc?w=1800&q=90') center 40%/cover no-repeat;
+      transition: transform 8s ease;
+    }
+    .hero:hover .hero-bg { transform: scale(1.04); }
+    .hero-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(105deg,
+        rgba(12,10,7,0.85) 0%,
+        rgba(12,10,7,0.55) 55%,
+        rgba(12,10,7,0.15) 100%);
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 560px; }
+    .hero-badge {
+      display: inline-flex; align-items: center;
+      font-size: 10px; font-weight: 600; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--gold);
+      border: 1px solid rgba(201,169,110,0.5);
+      background: rgba(201,169,110,0.08);
+      padding: 8px 16px; margin-bottom: 28px;
+    }
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(34px, 4.2vw, 58px); line-height: 1.1;
+      color: var(--white); margin-bottom: 18px;
+    }
+    .hero-content h1 em { font-style: italic; color: var(--gold); }
+    .hero-content p {
+      font-size: 15px; font-weight: 300; line-height: 1.7;
+      color: rgba(255,255,255,0.72); margin-bottom: 36px; max-width: 400px;
+    }
+    .hero-btns { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .btn-gold {
+      background: var(--gold); color: var(--white);
+      font-size: 11px; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; text-decoration: none;
+      padding: 15px 32px; transition: background 0.25s; display: inline-block;
+    }
+    .btn-gold:hover { background: var(--gold-dk); }
+    .btn-ghost {
+      font-size: 13px; font-weight: 300; color: rgba(255,255,255,0.65);
+      text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.3);
+      padding-bottom: 2px; transition: all 0.2s;
+    }
+    .btn-ghost:hover { color: var(--white); border-color: var(--white); }
+    .scroll-wrap {
+      position: absolute; right: 64px; bottom: 40px; z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .scroll-wrap span {
+      font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+      color: rgba(255,255,255,0.3); writing-mode: vertical-rl;
+    }
+    .s-line {
+      width: 1px; height: 52px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: sAnim 2s ease-in-out infinite;
+    }
+    @keyframes sAnim {
+      0%   { transform: scaleY(0); transform-origin: top; }
+      50%  { transform: scaleY(1); transform-origin: top; }
+      51%  { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ─── HELPERS ────────────────────────────────────────── */
+    .sec-label {
+      display: block; font-size: 10px; font-weight: 600; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 12px;
+    }
+    .sec-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 2.6vw, 34px); line-height: 1.25; color: var(--charcoal);
+    }
+    .sec-title-w { color: var(--white); }
+    .sec-title-w em { font-style: italic; color: var(--gold); }
+    .btn-gold-sm {
+      background: var(--gold); color: var(--white); font-size: 11px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase; text-decoration: none;
+      padding: 13px 28px; display: inline-block; transition: background 0.25s;
+    }
+    .btn-gold-sm:hover { background: var(--gold-dk); }
+
+    /* ─── SERVICII ───────────────────────────────────────── */
+    .services { padding: 96px 64px; background: var(--ivory); }
+    .services-header { margin-bottom: 52px; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+    .services-scroll-wrap { display: none; }
+    .svc-card {
+      background: var(--white); padding: 36px 28px;
+      border-bottom: 3px solid transparent;
+      transition: border-color 0.25s, transform 0.3s, box-shadow 0.3s;
+    }
+    .svc-card:hover {
+      border-bottom-color: var(--gold);
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+    }
+    .svc-num {
+      font-family: 'Playfair Display', serif; font-size: 32px;
+      font-weight: 700; color: var(--ivory2); line-height: 1; margin-bottom: 16px;
+    }
+    .svc-card h3 {
+      font-family: 'Playfair Display', serif; font-size: 17px;
+      font-weight: 600; color: var(--charcoal); margin-bottom: 10px;
+    }
+    .svc-card p { font-size: 13px; font-weight: 300; line-height: 1.7; color: var(--mid); }
+    .swipe-hint {
+      font-size: 10px; font-weight: 500; letter-spacing: 2px;
+      color: var(--gold); text-transform: uppercase; margin-bottom: 14px;
+    }
+
+    /* ─── DESPRE ─────────────────────────────────────────── */
+    .about { display: grid; grid-template-columns: 1fr 1fr; min-height: 520px; }
+    .about-img {
+      background: url('https://images.unsplash.com/photo-1629909615184-74f495363b67?w=900&q=85') center/cover no-repeat;
+    }
+    .about-content {
+      background: var(--dark-bg); padding: 80px 56px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .about-content .sec-title-w { margin-bottom: 20px; }
+    .about-content p {
+      font-size: 14px; font-weight: 300; line-height: 1.8;
+      color: rgba(255,255,255,0.55); margin-bottom: 12px; max-width: 360px;
+    }
+    .about-stats {
+      display: flex; gap: 32px; margin-top: 36px; padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .stat-val {
+      font-family: 'Playfair Display', serif; font-size: 30px;
+      font-weight: 700; color: var(--gold); line-height: 1;
+    }
+    .stat-lbl {
+      font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+      color: rgba(255,255,255,0.32); margin-top: 5px;
+    }
+
+    /* ─── DE CE NOI ──────────────────────────────────────── */
+    .why {
+      padding: 96px 64px; background: var(--white);
+      display: grid; grid-template-columns: 1fr 1.5fr; gap: 72px; align-items: start;
+    }
+    .why-left .sec-title { margin-bottom: 16px; }
+    .why-left p {
+      font-size: 14px; font-weight: 300; line-height: 1.8;
+      color: var(--mid); margin-bottom: 28px; max-width: 280px;
+    }
+    .why-list { display: flex; flex-direction: column; }
+    .why-row {
+      display: grid; grid-template-columns: 44px 1fr; gap: 16px;
+      padding: 22px 0; border-bottom: 1px solid var(--ivory2); align-items: start;
+      transition: background 0.2s;
+    }
+    .why-row:first-child { border-top: 1px solid var(--ivory2); }
+    .why-row:hover { background: var(--ivory); }
+    .wi {
+      width: 44px; height: 44px; background: var(--ivory);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .wi svg { width: 18px; height: 18px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+    .why-row h4 { font-size: 14px; font-weight: 600; color: var(--charcoal); margin-bottom: 4px; }
+    .why-row p { font-size: 13px; font-weight: 300; line-height: 1.65; color: var(--mid); }
+
+    /* ─── TESTIMONIALE ───────────────────────────────────── */
+    .testimonials { padding: 96px 64px; background: var(--ivory); }
+    .testi-top {
+      display: flex; justify-content: space-between;
+      align-items: flex-end; margin-bottom: 48px;
+    }
+    .testi-top p {
+      font-size: 13px; font-weight: 300; color: var(--mid);
+      max-width: 220px; text-align: right; line-height: 1.65;
+    }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .testi-scroll-wrap { display: none; }
+    .t-card {
+      background: var(--white); padding: 32px 26px; position: relative;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .t-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(0,0,0,0.07); }
+    .t-card::before {
+      content: '\201C'; font-family: 'Playfair Display', serif;
+      font-size: 60px; color: var(--gold); opacity: 0.18; line-height: 1;
+      position: absolute; top: 14px; left: 20px;
+    }
+    .t-stars { color: var(--gold); font-size: 11px; letter-spacing: 2px; margin-bottom: 14px; }
+    .t-card p {
+      font-size: 13px; font-weight: 300; line-height: 1.75;
+      color: var(--mid); margin-bottom: 20px; position: relative; z-index: 1;
+    }
+    .t-author { display: flex; align-items: center; gap: 10px; }
+    .t-av {
+      width: 38px; height: 38px; border-radius: 50%; background: var(--ivory2);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-size: 15px;
+      color: var(--gold); font-weight: 700; flex-shrink: 0;
+    }
+    .t-name { font-size: 12px; font-weight: 600; color: var(--charcoal); }
+    .t-loc { font-size: 11px; font-weight: 300; color: rgba(90,90,90,0.6); margin-top: 1px; }
+
+    /* ─── CONTACT ────────────────────────────────────────── */
+    .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; background: var(--charcoal); }
+    .c-left {
+      padding: 88px 56px; border-right: 1px solid rgba(255,255,255,0.05);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .c-left .sec-title-w { margin-bottom: 12px; }
+    .c-left > p {
+      font-size: 14px; font-weight: 300; line-height: 1.75;
+      color: rgba(255,255,255,0.45); margin-bottom: 40px; max-width: 300px;
+    }
+    .c-items { display: flex; flex-direction: column; }
+    .c-item {
+      display: flex; align-items: center; gap: 16px;
+      padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+      text-decoration: none; transition: opacity 0.2s;
+    }
+    .c-item:first-child { border-top: 1px solid rgba(255,255,255,0.06); }
+    .c-item:hover { opacity: 0.75; }
+    .c-icon {
+      width: 38px; height: 38px; flex-shrink: 0;
+      background: rgba(201,169,110,0.1); border: 1px solid rgba(201,169,110,0.2);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .c-icon svg { width: 15px; height: 15px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+    .c-lbl {
+      font-size: 9px; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; color: rgba(255,255,255,0.28); margin-bottom: 3px;
+    }
+    .c-val { font-size: 14px; font-weight: 400; color: rgba(255,255,255,0.75); }
+    .c-right { padding: 88px 56px; display: flex; flex-direction: column; justify-content: center; }
+    .c-right h3 {
+      font-family: 'Playfair Display', serif; font-size: 22px;
+      font-weight: 600; color: var(--white); margin-bottom: 32px;
+    }
+    .form-wrap { display: flex; flex-direction: column; gap: 18px; }
+    .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .f-group { display: flex; flex-direction: column; gap: 7px; }
+    .f-group label {
+      font-size: 9px; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; color: rgba(255,255,255,0.35);
+    }
+    .f-group input,
+    .f-group select,
+    .f-group textarea {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      color: var(--white); font-family: 'Inter', sans-serif;
+      font-size: 14px; font-weight: 300;
+      padding: 14px 18px; outline: none; transition: border-color 0.2s;
+      appearance: none; width: 100%;
+    }
+    .f-group input::placeholder,
+    .f-group textarea::placeholder { color: rgba(255,255,255,0.25); font-size: 13px; }
+    .f-group input:focus,
+    .f-group select:focus,
+    .f-group textarea:focus { border-color: rgba(201,169,110,0.6); }
+    .f-group select option { background: #222; }
+    .f-group textarea { resize: none; height: 96px; }
+    .btn-submit-form {
+      background: var(--gold); color: var(--white);
+      font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600;
+      letter-spacing: 2.5px; text-transform: uppercase; border: none;
+      padding: 17px 36px; cursor: pointer; transition: background 0.25s;
+      align-self: flex-start; margin-top: 4px;
+    }
+    .btn-submit-form:hover { background: var(--gold-dk); }
+
+    /* ─── FOOTER ─────────────────────────────────────────── */
+    footer { background: var(--dark-bg); padding: 72px 64px 32px; }
+    .foot-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px; margin-bottom: 52px;
+    }
+    .foot-logo {
+      font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600;
+      letter-spacing: 3px; text-transform: uppercase; color: var(--white);
+      text-decoration: none; display: inline-block; margin-bottom: 16px;
+    }
+    .foot-logo em { font-family: 'Playfair Display', serif; font-style: italic; font-size: 14px; color: var(--gold); }
+    .foot-brand p { font-size: 13px; font-weight: 300; line-height: 1.8; color: rgba(255,255,255,0.28); max-width: 230px; }
+    .foot-col h5 { font-size: 9px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+    .foot-col a { display: block; font-size: 13px; font-weight: 300; color: rgba(255,255,255,0.38); text-decoration: none; margin-bottom: 9px; transition: color 0.2s; }
+    .foot-col a:hover { color: var(--white); }
+    .foot-bottom {
+      border-top: 1px solid rgba(255,255,255,0.05); padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .foot-bottom p { font-size: 11px; font-weight: 300; color: rgba(255,255,255,0.16); }
+    .foot-social { display: flex; gap: 20px; }
+    .foot-social a { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.25); text-decoration: none; transition: color 0.2s; }
+    .foot-social a:hover { color: var(--gold); }
+
+    /* ─── WHATSAPP FLOAT ─────────────────────────────────── */
+    .wa-float {
+      position: fixed; bottom: 24px; right: 24px; z-index: 9998;
+      display: flex; align-items: center; justify-content: center;
+      width: 56px; height: 56px;
+      background-color: #25D366; color: white;
+      border-radius: 9999px;
+      box-shadow: 0 10px 25px rgba(37,211,102,0.4);
+      text-decoration: none;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .wa-float:hover { transform: scale(1.1); box-shadow: 0 14px 32px rgba(37,211,102,0.55); }
+    .wa-float svg { width: 30px; height: 30px; }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 1100px) {
+      header { padding: 0 28px; }
+      .hero, .services, .why, .testimonials, footer { padding-left: 28px; padding-right: 28px; }
+      .c-left, .c-right { padding: 64px 32px; }
+      .why { grid-template-columns: 1fr; gap: 44px; }
+      .foot-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      /* ── Ascunde lang toggle din header pe mobil */
+      .lang-toggle { display: none; }
+
+      /* ── Ascunde nav și activează hamburger */
+      nav { display: none; }
+      .hamburger { display: flex; }
+      header { padding: 0 20px; }
+
+      /* ── Hero mobil */
+      .hero { 
+        height: 70vh; 
+        min-height: 400px; 
+        padding: 0 20px 72px; 
+        align-items: flex-end; 
+      }
+      .scroll-wrap { display: none; }
+
+      /* ── Servicii — scroll orizontal pe mobil */
+      .services { padding: 72px 20px; }
+      .services-grid { display: none; }
+      .services-scroll-wrap {
+        display: block;
+        /* Conținând overflow-ul DOAR pe axa X, fără a afecta pagina */
+        overflow-x: auto;
+        overflow-y: visible;
+        -webkit-overflow-scrolling: touch;
+        /* Folosim padding în loc de margin negativ pentru a nu crea overflow pe pagină */
+        padding-bottom: 12px;
+        scrollbar-width: none;
+      }
+      .services-scroll-wrap::-webkit-scrollbar { display: none; }
+      .svc-scroll-inner {
+        display: flex; gap: 10px;
+        width: max-content;
+        /* Padding lateral ca să nu fie tăiat primul/ultimul card */
+        padding: 4px 20px 4px 0;
+      }
+      .svc-scroll-inner .svc-card { width: 240px; flex-shrink: 0; }
+
+      /* ── Despre */
+      .about { grid-template-columns: 1fr; }
+      .about-img { min-height: 260px; }
+      .about-content { padding: 52px 20px; }
+      .about-stats { gap: 22px; }
+
+      /* ── Why */
+      .why { padding: 72px 20px; gap: 36px; }
+
+      /* ── Testimoniale — scroll orizontal pe mobil */
+      .testimonials { padding: 72px 20px; }
+      .testi-top { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .testi-top p { text-align: left; max-width: 100%; }
+      .testi-grid { display: none; }
+      .testi-scroll-wrap {
+        display: block;
+        overflow-x: auto;
+        overflow-y: visible;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 12px;
+        scrollbar-width: none;
+      }
+      .testi-scroll-wrap::-webkit-scrollbar { display: none; }
+      .t-scroll-inner {
+        display: flex; gap: 10px;
+        width: max-content;
+        padding: 4px 20px 4px 0;
+      }
+      .t-scroll-inner .t-card { width: 270px; flex-shrink: 0; }
+
+      /* ── Contact */
+      .contact-wrap { grid-template-columns: 1fr; }
+      .c-left { padding: 52px 20px; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.05); }
+      .c-right { padding: 44px 20px; }
+      .form-2col { grid-template-columns: 1fr; }
+
+      /* ── Footer */
+      footer { padding: 52px 20px 24px; }
+      .foot-grid { grid-template-columns: 1fr; gap: 28px; }
+      .foot-bottom { flex-direction: column; gap: 12px; text-align: center; }
+
+      /* ── WhatsApp */
+      .wa-float { bottom: 16px; right: 16px; width: 50px; height: 50px; }
+
+      /* ── Promo bar */
+      .promo-desktop { display: none; }
+      .promo-mobile  { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ PROMO BAR ═════════════════════════════════════════ -->
+<div class="promo-bar">
+  <div class="promo-container">
+    <div class="promo-desktop">
+      <span class="promo-text">
+        Concept demo · Conținut orientativ · Dezvoltat de
+        <a href="https://sky.ro" target="_blank" rel="noopener">sky.ro</a> ·
+        <a href="mailto:dan.trifan@sky.ro">dan.trifan@sky.ro</a> ·
+        <a href="tel:+40720088880">+40 720 088 880</a>
+      </span>
+      <a href="https://wa.me/40720088880" target="_blank" rel="noopener noreferrer" class="promo-btn">💬 WhatsApp</a>
+    </div>
+    <div class="promo-mobile">
+      <div class="truncate">Concept demo · sky.ro</div>
+      <a href="tel:+40720088880">+40 720 088 880</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ HEADER ═══════════════════════════════════════════ -->
+<header>
+  <a href="#" class="logo-text"><em>Pro</em>DENTAL</a>
+  <nav>
+    <a href="#servicii" data-ro="Servicii" data-hu="Kezelések">Servicii</a>
+    <a href="#despre" data-ro="Clinica" data-hu="Rólunk">Clinica</a>
+    <a href="#recenzii" data-ro="Pacienți" data-hu="Páciensek">Pacienți</a>
+    <a href="#contact" data-ro="Contact" data-hu="Kapcsolat">Contact</a>
+    <a href="#programare" class="btn-nav" data-ro="Programare" data-hu="Időpontfoglalás">Programare</a>
+  </nav>
+  <!-- Lang toggle: vizibil doar pe desktop (ascuns pe mobil via CSS) -->
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('ro')">RO</button>
+    <button class="lang-btn" onclick="setLang('hu')">HU</button>
+  </div>
+  <button class="hamburger" id="hbg" aria-label="Meniu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- Mobile Nav (cu lang toggle inclus) -->
+<div class="mobile-nav" id="mobNav">
+  <a href="#servicii" onclick="cm()" data-ro="Servicii" data-hu="Kezelések">Servicii</a>
+  <a href="#despre" onclick="cm()" data-ro="Clinica" data-hu="Rólunk">Clinica</a>
+  <a href="#recenzii" onclick="cm()" data-ro="Pacienți" data-hu="Páciensek">Pacienți</a>
+  <a href="#contact" onclick="cm()" data-ro="Contact" data-hu="Kapcsolat">Contact</a>
+  <a href="#programare" class="mob-cta" onclick="cm()" data-ro="Programare" data-hu="Időpontfoglalás">Programare</a>
+  <!-- Lang toggle DOAR în meniu mobil -->
+  <div class="mob-lang">
+    <button class="mob-lang-btn active" onclick="setLang('ro')">RO</button>
+    <button class="mob-lang-btn" onclick="setLang('hu')">HU</button>
+  </div>
+</div>
+
+<!-- ═══ HERO ══════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge"
+      data-ro="Stomatologie de Familie · Odorheiu Secuiesc"
+      data-hu="Családi Fogászat · Székelyudvarhely"
+      data-aos="fade-down" data-aos-duration="700">
+      Stomatologie de Familie · Odorheiu Secuiesc
+    </div>
+    <h1 data-ro="Zâmbetul care<br>te <em>definește.</em>"
+        data-hu="A mosoly, amely<br><em>meghatároz.</em>"
+        data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+      Zâmbetul care<br>te <em>definește.</em>
+    </h1>
+    <p data-ro="Îngrijire dentară modernă pentru întreaga familie. Tratamente precise, atmosferă caldă și o echipă dedicată sănătății tale."
+       data-hu="Modern fogászati ellátás az egész családnak. Precíz kezelések, barátságos légkör és egy csapat, amely az Ön egészségéért dolgozik."
+       data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+      Îngrijire dentară modernă pentru întreaga familie. Tratamente precise, atmosferă caldă și o echipă dedicată sănătății tale.
+    </p>
+    <div class="hero-btns" data-aos="fade-up" data-aos-duration="800" data-aos-delay="320">
+      <a href="#programare" class="btn-gold" data-ro="Programează-te" data-hu="Időpontot foglalok">Programează-te</a>
+      <a href="#servicii" class="btn-ghost" data-ro="Vezi serviciile" data-hu="Kezelések megtekintése">Vezi serviciile</a>
+    </div>
+  </div>
+  <div class="scroll-wrap">
+    <div class="s-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ═══ SERVICII ══════════════════════════════════════════ -->
+<section class="services" id="servicii">
+  <div class="services-header">
+    <span class="sec-label" data-ro="Tratamente" data-hu="Kezelések"
+      data-aos="fade-up" data-aos-duration="600">Tratamente</span>
+    <h2 class="sec-title"
+      data-ro="Servicii complete pentru întreaga familie"
+      data-hu="Teljes körű fogászati ellátás az egész családnak"
+      data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">
+      Servicii complete pentru întreaga familie
+    </h2>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="0"><div class="svc-num">01</div><h3 data-ro="Stomatologie Generală" data-hu="Általános Fogászat">Stomatologie Generală</h3><p data-ro="Consultații, obturații estetice, detartraj și tratamente de canal pentru o sănătate orală optimă." data-hu="Vizsgálatok, esztétikai tömések, fogkőeltávolítás és gyökérkezelések az optimális szájhigiéniáért.">Consultații, obturații estetice, detartraj și tratamente de canal pentru o sănătate orală optimă.</p></div>
+    <div class="svc-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="120"><div class="svc-num">02</div><h3 data-ro="Estetică Dentară" data-hu="Fogászati Esztétika">Estetică Dentară</h3><p data-ro="Albire profesională, fațete ceramice și reconstituiri integrale pentru un zâmbet impecabil." data-hu="Professzionális fogfehérítés, kerámia héjak és teljes rekonstrukciók a tökéletes mosolyért.">Albire profesională, fațete ceramice și reconstituiri integrale pentru un zâmbet impecabil.</p></div>
+    <div class="svc-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="240"><div class="svc-num">03</div><h3 data-ro="Implanturi Dentare" data-hu="Fogászati Implantátumok">Implanturi Dentare</h3><p data-ro="Soluția permanentă pentru dinții lipsă, cu implanturi de calitate și rezultate naturale." data-hu="Tartós megoldás a hiányzó fogak pótlására, kiváló minőségű implantátumokkal és természetes eredménnyel.">Soluția permanentă pentru dinții lipsă, cu implanturi de calitate și rezultate naturale.</p></div>
+    <div class="svc-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="0"><div class="svc-num">04</div><h3 data-ro="Ortodonție" data-hu="Fogszabályozás">Ortodonție</h3><p data-ro="Aparate fixe și alinere transparente pentru alinierea corectă a dinților la orice vârstă." data-hu="Fix fogszabályozók és átlátszó sínek a fogak helyes igazításához minden korosztály számára.">Aparate fixe și alinere transparente pentru alinierea corectă a dinților la orice vârstă.</p></div>
+    <div class="svc-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="120"><div class="svc-num">05</div><h3 data-ro="Stomatologie Pediatrică" data-hu="Gyermekfogászat">Stomatologie Pediatrică</h3><p data-ro="Tratamente blânde pentru cei mici, într-un mediu prietenos care elimină teama de dentist." data-hu="Gyengéd kezelések a legkisebbeknek, barátságos környezetben, amely megszünteti a fogorvostól való félelmet.">Tratamente blânde pentru cei mici, într-un mediu prietenos care elimină teama de dentist.</p></div>
+    <div class="svc-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="240"><div class="svc-num">06</div><h3 data-ro="Proteză Dentară" data-hu="Fogpótlás">Proteză Dentară</h3><p data-ro="Proteze fixe și mobile de înaltă calitate, realizate pentru confort maxim și aspect natural." data-hu="Kiváló minőségű rögzített és kivehető fogpótlások, maximális kényelem és természetes megjelenés érdekében.">Proteze fixe și mobile de înaltă calitate, realizate pentru confort maxim și aspect natural.</p></div>
+  </div>
+  <div class="services-scroll-wrap">
+    <div class="swipe-hint" data-ro="Glisează →" data-hu="Csúsztasd →">Glisează →</div>
+    <div class="svc-scroll-inner">
+      <div class="svc-card"><div class="svc-num">01</div><h3 data-ro="Stomatologie Generală" data-hu="Általános Fogászat">Stomatologie Generală</h3><p data-ro="Consultații, obturații, detartraj, tratamente de canal." data-hu="Vizsgálatok, tömések, fogkőeltávolítás, gyökérkezelések.">Consultații, obturații, detartraj, tratamente de canal.</p></div>
+      <div class="svc-card"><div class="svc-num">02</div><h3 data-ro="Estetică Dentară" data-hu="Fogászati Esztétika">Estetică Dentară</h3><p data-ro="Albire, fațete ceramice, reconstituiri integrale." data-hu="Fogfehérítés, kerámia héjak, teljes rekonstrukciók.">Albire, fațete ceramice, reconstituiri integrale.</p></div>
+      <div class="svc-card"><div class="svc-num">03</div><h3 data-ro="Implanturi Dentare" data-hu="Fogászati Implantátumok">Implanturi Dentare</h3><p data-ro="Soluție permanentă pentru dinții lipsă." data-hu="Tartós megoldás a hiányzó fogak pótlására.">Soluție permanentă pentru dinții lipsă.</p></div>
+      <div class="svc-card"><div class="svc-num">04</div><h3 data-ro="Ortodonție" data-hu="Fogszabályozás">Ortodonție</h3><p data-ro="Aparate fixe și alinere la orice vârstă." data-hu="Fix és levehető fogszabályozók minden korosztálynak.">Aparate fixe și alinere la orice vârstă.</p></div>
+      <div class="svc-card"><div class="svc-num">05</div><h3 data-ro="Stomatologie Pediatrică" data-hu="Gyermekfogászat">Stomatologie Pediatrică</h3><p data-ro="Tratamente blânde pentru copii." data-hu="Gyengéd kezelések gyermekeknek.">Tratamente blânde pentru copii.</p></div>
+      <div class="svc-card"><div class="svc-num">06</div><h3 data-ro="Proteză Dentară" data-hu="Fogpótlás">Proteză Dentară</h3><p data-ro="Proteze fixe și mobile de calitate." data-hu="Kiváló minőségű rögzített és kivehető fogpótlások.">Proteze fixe și mobile de calitate.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DESPRE NOI ═════════════════════════════════════════ -->
+<section class="about" id="despre">
+  <div class="about-img" data-aos="fade-right" data-aos-duration="800"></div>
+  <div class="about-content" data-aos="fade-left" data-aos-duration="800">
+    <span class="sec-label" data-ro="ProDental · Odorheiu Secuiesc" data-hu="ProDental · Székelyudvarhely">ProDental · Odorheiu Secuiesc</span>
+    <h2 class="sec-title sec-title-w" data-ro="Familia ta,<br><em>prioritatea noastră.</em>" data-hu="A te családod,<br><em>a mi prioritásunk.</em>">Familia ta,<br><em>prioritatea noastră.</em></h2>
+    <p data-ro="ProDental este cabinetul stomatologic de familie din inima Odorheiului Secuiesc, pe Str. Kossuth Lajos — un loc în care pacienții se întorc de ani de zile cu încredere." data-hu="A ProDental a székelyudvarhelyi Kossuth Lajos utcában található családi fogászat — egy hely, ahová pácienseink évek óta bizalommal térnek vissza.">ProDental este cabinetul stomatologic de familie din inima Odorheiului Secuiesc, pe Str. Kossuth Lajos — un loc în care pacienții se întorc de ani de zile cu încredere.</p>
+    <p data-ro="Tratăm pacienți de toate vârstele, de la copii până la seniori, cu grijă, profesionalism și echipamente moderne." data-hu="Minden korosztály pácienseit kezeljük, gyermekektől az idősekig, gondossággal, professzionalizmussal és modern eszközökkel.">Tratăm pacienți de toate vârstele, de la copii până la seniori, cu grijă, profesionalism și echipamente moderne.</p>
+    <div class="about-stats">
+      <div data-aos="fade-up" data-aos-delay="0" data-aos-duration="500"><div class="stat-val">15+</div><div class="stat-lbl" data-ro="ani experiență" data-hu="év tapasztalat">ani experiență</div></div>
+      <div data-aos="fade-up" data-aos-delay="120" data-aos-duration="500"><div class="stat-val">5.000+</div><div class="stat-lbl" data-ro="pacienți tratați" data-hu="kezelt páciens">pacienți tratați</div></div>
+      <div data-aos="fade-up" data-aos-delay="240" data-aos-duration="500"><div class="stat-val">98%</div><div class="stat-lbl" data-ro="satisfacție" data-hu="elégedettség">satisfacție</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DE CE NOI ══════════════════════════════════════════ -->
+<section class="why">
+  <div class="why-left" data-aos="fade-right" data-aos-duration="700">
+    <span class="sec-label" data-ro="De ce ProDental" data-hu="Miért a ProDental">De ce ProDental</span>
+    <h2 class="sec-title" data-ro="Un cabinet în care te simți acasă" data-hu="Egy rendelő, ahol otthon érzed magad">Un cabinet în care te simți acasă</h2>
+    <p data-ro="Mai mult decât un cabinet dentar — un partener de încredere pentru sănătatea întregii familii." data-hu="Több mint egy fogászati rendelő — megbízható partner az egész család egészségéért.">Mai mult decât un cabinet dentar — un partener de încredere pentru sănătatea întregii familii.</p>
+    <a href="#programare" class="btn-gold-sm" data-ro="Fă o programare" data-hu="Foglaljon időpontot">Fă o programare</a>
+  </div>
+  <div class="why-list" data-aos="fade-left" data-aos-duration="700">
+    <div class="why-row"><div class="wi"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><div><h4 data-ro="Cabinet de familie" data-hu="Családi rendelő">Cabinet de familie</h4><p data-ro="Tratăm toți membrii familiei — de la primii dinți de lapte până la proteze dentare." data-hu="Az egész családot kezeljük — az első tejfogtól a fogpótlásig.">Tratăm toți membrii familiei — de la primii dinți de lapte până la proteze dentare.</p></div></div>
+    <div class="why-row"><div class="wi"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><div><h4 data-ro="Echipamente moderne" data-hu="Modern felszerelés">Echipamente moderne</h4><p data-ro="Aparatură de ultimă generație pentru diagnostic precis și tratamente confortabile." data-hu="Korszerű berendezések a pontos diagnózisért és a kényelmes kezelésekért.">Aparatură de ultimă generație pentru diagnostic precis și tratamente confortabile.</p></div></div>
+    <div class="why-row"><div class="wi"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div><div><h4 data-ro="Fără teamă" data-hu="Félelem nélkül">Fără teamă</h4><p data-ro="Abordare blândă, anestezie modernă și o atmosferă caldă pentru pacienți de toate vârstele." data-hu="Gyengéd megközelítés, modern érzéstelenítés és barátságos légkör minden korosztály számára.">Abordare blândă, anestezie modernă și o atmosferă caldă pentru pacienți de toate vârstele.</p></div></div>
+    <div class="why-row"><div class="wi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div><h4 data-ro="Program flexibil" data-hu="Rugalmas program">Program flexibil</h4><p data-ro="Programări rapide, confirmate imediat, adaptate orarului tău." data-hu="Gyors időpontfoglalás, azonnali megerősítéssel, az Ön menetrendjéhez igazítva.">Programări rapide, confirmate imediat, adaptate orarului tău.</p></div></div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALE ═══════════════════════════════════════ -->
+<section class="testimonials" id="recenzii">
+  <div class="testi-top">
+    <div data-aos="fade-right" data-aos-duration="700">
+      <span class="sec-label" data-ro="Pacienți ProDental" data-hu="ProDental páciensek">Pacienți ProDental</span>
+      <h2 class="sec-title" data-ro="Ce spun pacienții noștri" data-hu="Mit mondanak pácienseink">Ce spun pacienții noștri</h2>
+    </div>
+    <p data-aos="fade-left" data-aos-duration="700" data-ro="Familii din Odorheiu Secuiesc și împrejurimi care ne-au ales de ani de zile." data-hu="Székelyudvarhelyi és környékbeli családok, akik már évek óta minket választanak.">Familii din Odorheiu Secuiesc și împrejurimi care ne-au ales de ani de zile.</p>
+  </div>
+  <div class="testi-grid">
+    <div class="t-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="0"><div class="t-stars">★★★★★</div><p data-ro="Vin cu toată familia de peste 8 ani. Doamna doctor este foarte răbdătoare cu copiii, nu mai au deloc teamă de dentist." data-hu="Már több mint 8 éve az egész családommal járok ide. A fogorvos nagyon türelmes a gyerekekkel, egyáltalán nem félnek már a fogászattól.">Vin cu toată familia de peste 8 ani. Doamna doctor este foarte răbdătoare cu copiii, nu mai au deloc teamă de dentist.</p><div class="t-author"><div class="t-av">M</div><div><div class="t-name">Maria K.</div><div class="t-loc" data-ro="Odorheiu Secuiesc" data-hu="Székelyudvarhely">Odorheiu Secuiesc</div></div></div></div>
+    <div class="t-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="150"><div class="t-stars">★★★★★</div><p data-ro="Am făcut implant dentar și sunt foarte mulțumit de rezultat. Profesioniști adevărați, mă simt în siguranță de fiecare dată." data-hu="Fogimplantátumot készíttettem és nagyon elégedett vagyok az eredménnyel. Igazi szakemberek, mindig biztonságban érzem magam.">Am făcut implant dentar și sunt foarte mulțumit de rezultat. Profesioniști adevărați, mă simt în siguranță de fiecare dată.</p><div class="t-author"><div class="t-av">A</div><div><div class="t-name">András S.</div><div class="t-loc" data-ro="Cristuru Secuiesc" data-hu="Székelykeresztúr">Cristuru Secuiesc</div></div></div></div>
+    <div class="t-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="300"><div class="t-stars">★★★★★</div><p data-ro="Cabinet curat, modern și o echipă extraordinară. Recomand tuturor celor din zonă, nu e nevoie să mergi în alt oraș." data-hu="Tiszta, modern rendelő és egy csodálatos csapat. Mindenkinek ajánlom a környéken, nem kell más városba menni.">Cabinet curat, modern și o echipă extraordinară. Recomand tuturor celor din zonă, nu e nevoie să mergi în alt oraș.</p><div class="t-author"><div class="t-av">E</div><div><div class="t-name">Elena P.</div><div class="t-loc" data-ro="Odorheiu Secuiesc" data-hu="Székelyudvarhely">Odorheiu Secuiesc</div></div></div></div>
+  </div>
+  <div class="testi-scroll-wrap">
+    <div class="swipe-hint" data-ro="Glisează →" data-hu="Csúsztasd →">Glisează →</div>
+    <div class="t-scroll-inner">
+      <div class="t-card"><div class="t-stars">★★★★★</div><p data-ro="Vin cu toată familia de 8 ani. Copiii nu mai au teamă de dentist." data-hu="Már 8 éve az egész családommal járok. A gyerekek nem félnek a fogászattól.">Vin cu toată familia de 8 ani. Copiii nu mai au teamă de dentist.</p><div class="t-author"><div class="t-av">M</div><div><div class="t-name">Maria K.</div><div class="t-loc" data-ro="Odorheiu Secuiesc" data-hu="Székelyudvarhely">Odorheiu Secuiesc</div></div></div></div>
+      <div class="t-card"><div class="t-stars">★★★★★</div><p data-ro="Implant reușit, profesioniști adevărați." data-hu="Sikeres implantátum, igazi szakemberek.">Implant reușit, profesioniști adevărați.</p><div class="t-author"><div class="t-av">A</div><div><div class="t-name">András S.</div><div class="t-loc" data-ro="Cristuru Secuiesc" data-hu="Székelykeresztúr">Cristuru Secuiesc</div></div></div></div>
+      <div class="t-card"><div class="t-stars">★★★★★</div><p data-ro="Cabinet modern, echipă extraordinară. Recomand!" data-hu="Modern rendelő, csodálatos csapat. Ajánlom!">Cabinet modern, echipă extraordinară. Recomand!</p><div class="t-author"><div class="t-av">E</div><div><div class="t-name">Elena P.</div><div class="t-loc" data-ro="Odorheiu Secuiesc" data-hu="Székelyudvarhely">Odorheiu Secuiesc</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ════════════════════════════════════════════ -->
+<section class="contact-wrap" id="contact">
+  <div class="c-left" data-aos="fade-right" data-aos-duration="700">
+    <span class="sec-label" data-ro="Găsește-ne" data-hu="Találj meg minket">Găsește-ne</span>
+    <h2 class="sec-title sec-title-w" data-ro="Vino la<br><em>ProDental</em>" data-hu="Látogass el<br><em>hozzánk</em>">Vino la<br><em>ProDental</em></h2>
+    <p data-ro="Prima consultație include examinare completă și un plan de tratament personalizat." data-hu="Az első konzultáció teljes vizsgálatot és személyre szabott kezelési tervet tartalmaz.">Prima consultație include examinare completă și un plan de tratament personalizat.</p>
+    <div class="c-items">
+      <a href="tel:0266212882" class="c-item"><div class="c-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div><div><div class="c-lbl" data-ro="Telefon" data-hu="Telefon">Telefon</div><div class="c-val">0266 212 882</div></div></a>
+      <a href="mailto:contact@prodental.ro" class="c-item"><div class="c-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><div class="c-lbl">Email</div><div class="c-val">contact@prodental.ro</div></div></a>
+      <div class="c-item"><div class="c-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="c-lbl" data-ro="Adresă" data-hu="Cím">Adresă</div><div class="c-val" data-ro="Str. Kossuth Lajos nr. 24, Odorheiu Secuiesc" data-hu="Kossuth Lajos utca 24., Székelyudvarhely">Str. Kossuth Lajos nr. 24, Odorheiu Secuiesc</div></div></div>
+      <div class="c-item"><div class="c-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div><div class="c-lbl" data-ro="Program" data-hu="Nyitvatartás">Program</div><div class="c-val" data-ro="Lun–Vin: 8:00–18:00 · Sâm: 9:00–13:00" data-hu="H–P: 8:00–18:00 · Szo: 9:00–13:00">Lun–Vin: 8:00–18:00 · Sâm: 9:00–13:00</div></div></div>
+    </div>
+  </div>
+  <div class="c-right" id="programare" data-aos="fade-left" data-aos-duration="700">
+    <h3 data-ro="Programează o consultație" data-hu="Foglaljon időpontot">Programează o consultație</h3>
+    <form class="form-wrap">
+      <div class="form-2col">
+        <div class="f-group"><label data-ro="Nume" data-hu="Név">Nume</label><input type="text" data-placeholder-ro="Prenume și nume" data-placeholder-hu="Teljes neve" placeholder="Prenume și nume"/></div>
+        <div class="f-group"><label data-ro="Telefon" data-hu="Telefon">Telefon</label><input type="tel" data-placeholder-ro="07xx xxx xxx" data-placeholder-hu="07xx xxx xxx" placeholder="07xx xxx xxx"/></div>
+      </div>
+      <div class="f-group"><label>Email</label><input type="email" data-placeholder-ro="adresa@email.ro" data-placeholder-hu="email@cime.ro" placeholder="adresa@email.ro"/></div>
+      <div class="f-group">
+        <label data-ro="Tratament dorit" data-hu="Kívánt kezelés">Tratament dorit</label>
+        <select>
+          <option value="" disabled selected data-ro="Selectează..." data-hu="Válasszon...">Selectează...</option>
+          <option data-ro="Consultație inițială" data-hu="Kezdeti konzultáció">Consultație inițială</option>
+          <option data-ro="Stomatologie generală" data-hu="Általános fogászat">Stomatologie generală</option>
+          <option data-ro="Estetică dentară" data-hu="Fogászati esztétika">Estetică dentară</option>
+          <option data-ro="Implant dentar" data-hu="Fogimplantátum">Implant dentar</option>
+          <option data-ro="Ortodonție" data-hu="Fogszabályozás">Ortodonție</option>
+          <option data-ro="Stomatologie pediatrică" data-hu="Gyermekfogászat">Stomatologie pediatrică</option>
+          <option data-ro="Proteză dentară" data-hu="Fogpótlás">Proteză dentară</option>
+        </select>
+      </div>
+      <div class="f-group"><label data-ro="Mesaj (opțional)" data-hu="Üzenet (opcionális)">Mesaj (opțional)</label><textarea data-placeholder-ro="Descrie pe scurt situația ta..." data-placeholder-hu="Röviden írja le helyzetét..." placeholder="Descrie pe scurt situația ta..."></textarea></div>
+      <button type="submit" class="btn-submit-form" data-ro="Trimite solicitarea →" data-hu="Kérés elküldése →">Trimite solicitarea →</button>
+    </form>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ════════════════════════════════════════════ -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand" data-aos="fade-up" data-aos-duration="600"><a href="#" class="foot-logo"><em>Pro</em>DENTAL</a><p data-ro="Cabinet stomatologic de familie în Odorheiu Secuiesc. Îngrijire modernă, atmosferă caldă, rezultate de calitate." data-hu="Családi fogászati rendelő Székelyudvarhelyen. Modern ellátás, barátságos légkör, minőségi eredmények.">Cabinet stomatologic de familie în Odorheiu Secuiesc. Îngrijire modernă, atmosferă caldă, rezultate de calitate.</p></div>
+    <div class="foot-col" data-aos="fade-up" data-aos-duration="600" data-aos-delay="100"><h5 data-ro="Servicii" data-hu="Kezelések">Servicii</h5><a href="#" data-ro="Stomatologie generală" data-hu="Általános fogászat">Stomatologie generală</a><a href="#" data-ro="Estetică dentară" data-hu="Fogászati esztétika">Estetică dentară</a><a href="#" data-ro="Implanturi" data-hu="Implantátumok">Implanturi</a><a href="#" data-ro="Ortodonție" data-hu="Fogszabályozás">Ortodonție</a><a href="#" data-ro="Pediatrică" data-hu="Gyermekfogászat">Pediatrică</a></div>
+    <div class="foot-col" data-aos="fade-up" data-aos-duration="600" data-aos-delay="200"><h5 data-ro="Clinica" data-hu="Rendelő">Clinica</h5><a href="#" data-ro="Despre noi" data-hu="Rólunk">Despre noi</a><a href="#" data-ro="Echipa medicală" data-hu="Orvosi csapat">Echipa medicală</a><a href="#" data-ro="Echipamente" data-hu="Felszerelés">Echipamente</a><a href="#" data-ro="Blog" data-hu="Blog">Blog</a></div>
+    <div class="foot-col" data-aos="fade-up" data-aos-duration="600" data-aos-delay="300"><h5 data-ro="Contact" data-hu="Kapcsolat">Contact</h5><a href="tel:0266212882">0266 212 882</a><a href="mailto:contact@prodental.ro">contact@prodental.ro</a><a href="#" data-ro="Str. Kossuth Lajos nr. 24" data-hu="Kossuth Lajos u. 24.">Str. Kossuth Lajos nr. 24</a><a href="#" data-ro="Odorheiu Secuiesc" data-hu="Székelyudvarhely">Odorheiu Secuiesc</a></div>
+  </div>
+    <div class="foot-bottom">
+    <p data-ro="Ac 2026 ProDental. Toate drepturile rezervate." data-hu="Ac 2026 ProDental. Minden jog fenntartva.">Ac 2026 ProDental. Toate drepturile rezervate.</p>
+    <p style="margin-top: 8px; font-size: 12px;">
+      <a href="https://sky.ro" target="_blank" rel="noopener noreferrer" style="color: var(--gold); text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+        Crafted in the clouds by <img src="skyro.png" alt="Skyro" style="height: 18px; vertical-align: middle;">
+      </a>
+    </p>
+    <div class="foot-social"><a href="#">Facebook</a><a href="#">Instagram</a><a href="#">Google</a></div>
+  </div>
+  </div>
+</footer>
+
+<!-- ═══ WHATSAPP FLOAT ════════════════════════════════════ -->
+<a href="https://wa.me/40720088880" target="_blank" rel="noopener noreferrer" aria-label="Chat pe WhatsApp" class="wa-float">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<!-- ═══ SCRIPTS ═══════════════════════════════════════════ -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({ once: true, offset: 80, easing: 'ease-out-cubic' });
+
+  const hbg = document.getElementById('hbg');
+  const mob = document.getElementById('mobNav');
+  hbg.addEventListener('click', () => {
+    hbg.classList.toggle('open');
+    mob.classList.toggle('open');
+  });
+  function cm() {
+    hbg.classList.remove('open');
+    mob.classList.remove('open');
+  }
+
+  let currentLang = 'ro';
+  function setLang(lang) {
+    currentLang = lang;
+    // Sync toate butoanele (desktop + mobile)
+    document.querySelectorAll('.lang-btn, .mob-lang-btn').forEach(b => {
+      b.classList.toggle('active', b.textContent.toLowerCase() === lang);
+    });
+    document.querySelectorAll('[data-ro]').forEach(el => {
+      const txt = el.getAttribute('data-' + lang);
+      if (!txt) return;
+      if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+        const ph = el.getAttribute('data-placeholder-' + lang);
+        if (ph) el.placeholder = ph;
+        return;
+      }
+      if (txt.includes('<')) { el.innerHTML = txt; }
+      else { el.textContent = txt; }
+    });
+    document.querySelectorAll('select option[data-' + lang + ']').forEach(opt => {
+      opt.textContent = opt.getAttribute('data-' + lang);
+    });
+    document.querySelectorAll('[data-placeholder-' + lang + ']').forEach(el => {
+      el.placeholder = el.getAttribute('data-placeholder-' + lang);
+    });
+    document.documentElement.lang = lang === 'hu' ? 'hu' : 'ro';
+  }
+</script>
+</body>
+</html>
